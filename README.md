@@ -50,16 +50,6 @@
 
 **The finding:** recall improved, but the GAN had not learned the real distribution.
 
-| Evidence | Result | What it means |
-|:---|:---|:---|
-| Pituitary recall (val) | 0.880 → **0.984** with GAN data | Classification looks like a clear win |
-| Pituitary recall (val), traditional aug | **0.994** | Simple augmentation matched or beat the GAN |
-| FID, GAN sets | 231 to 235 | Very poor realism |
-| FID, traditional aug | 113 | Better, but still imperfect |
-| Real-vs-fake CNN | **99.8%** accuracy | Synthetic images are trivially separable |
-| t-SNE | Disjoint clusters | No overlap with the real data manifold |
-
-> **Takeaway:** performance improvement alone is *not* evidence of successful medical image generation. The repo proposes a reusable **multi-modal GAN verification protocol**: FID + real-vs-fake CNN + t-SNE + Grad-CAM + multi-seed statistics.
 
 ```mermaid
 graph LR
